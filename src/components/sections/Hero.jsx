@@ -1,71 +1,34 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import './Hero.css'
-const images = ['/images/hero-1.jpg', '/images/hero-2.jpg', '/images/sustain-2.jpg']
-const DELAY = 5000
 
-const Hero = () => {
+const base = '/bang-olufsen/'
+const images = {
+  hero: 'a27d8e494e-Lifestyle_BeolinkSurround_16x9.jpg',
+  sound: '14e6da835a-Lifestyle-Beosystem-3000c-Storyheader-s3840x2160px-0046__1_.jpg',
+  craft: '5fe6bf86e4-Campaign-Atelier-Craftsmanship-BS2-2025-Digital-Clean-0007-2000x2000px.jpg',
+  design: 'f282634601-soundelevated_beosystem9000_lifestyle_202510_06_1x1.webp',
+  home: 'b975ab5a16-Beautyshot-Beosystem-3000c-0681-w3840x2160px__1___1_.jpg',
+  reloved: 'ad2ebe9827-reloved-grade-campaign_-_092025.webp',
+  gift: 'b450871441-gifting_2026_-_beo_grace_-_lifestyle_-_02-4x3.webp',
+  speaker: '99625aeea7-private_sale_beosoundA1_lifestyle_41126_01_16x9_01.webp',
+  room: '27d528500c-Lifestyle-Beosound-Level-Evergreen-0016-s3840x2160px.jpg',
+  wood: 'e504610fd1-est_1925_Craft_Wood_TextImageOverlay_Compact_Desktop.jpg',
+  archive: '9b7aad228b-EST_1925_Q2_Timelessness_Recreated_Classics_Hero__2_.jpg',
+  atelier: '02-atelier.webp',
+}
+const heroSlides = [images.hero, images.sound, images.room]
+
+function Hero() {
   const { t } = useTranslation()
-  const slides = t('hero.slides', { returnObjects: true })
-  const [current, setCurrent] = useState(0)
-  const [isPlaying, setIsPlaying] = useState(true)
-
-  const goNext = () => setCurrent((prev) => (prev + 1) % slides.length)
-  const goPrev = () => setCurrent((prev) => ((prev - 1 + slides.length)) % slides.length)
-
-
-  useEffect(() => {
-    if (!isPlaying) return
-
-    const timer = setInterval(goNext, DELAY)
-
-    return () => clearInterval(timer)
-  }, [isPlaying, current])
-
-  const slide = slides[current]
+  const [hero, setHero] = useState(0)
+  const [playing, setPlaying] = useState(true)
   return (
-    <section className='hero'>
-      {images.map((img, index) => (
-
-        <div key={img}
-          className={index === current ? 'bg active' : 'bg'}
-          style={{ backgroundImage: `url(${img})` }}
-        />
-      ))}
-      <div className="inner">
-        <div className="text" key={current}>
-          <p className="eyebrow">{slide.eyebrow}</p>
-          <h1>
-            {slide.title[0]}
-            <br />
-            {slide.title[1]}
-          </h1>
-          <p>{slide.desc}</p>
+    <section className="hero" aria-label="브랜드 소개">
+        {heroSlides.map((image, index) => <div key={image} className={index === hero ? 'hero-bg active' : 'hero-bg'} style={{ backgroundImage: `linear-gradient(#0007,#0007), url("${base + image}")` }} />)}
+        <div className="container hero-inner"><div className="hero-text" key={hero}><p className="hero-eyebrow">SINCE 1925</p><h1>{t('bo.hero1')}<br />{t('bo.hero2')}</h1></div>
+          <div className="hero-controls"><div className="hero-controls-left"><span><strong>0{hero + 1}</strong> / 03</span><span className="progress"><span key={hero} className={playing ? 'fill' : 'fill paused'} onAnimationEnd={() => setHero((current) => (current + 1) % heroSlides.length)} /></span><button onClick={() => setPlaying(!playing)} aria-label={playing ? '슬라이드 일시정지' : '슬라이드 재생'}>{playing ? 'Ⅱ' : '▶'}</button><button onClick={() => setHero((hero + 2) % 3)} aria-label="이전 슬라이드">‹</button><button onClick={() => setHero((hero + 1) % 3)} aria-label="다음 슬라이드">›</button></div><a href="#about">SCROLL ↓</a></div>
         </div>
-        <div className="controls">
-          <p className="count">
-            <strong>{String(current+1).padStart(2,0)}</strong> / 
-            <span>{String(slides.length).padStart(2,0)}</span>
-          </p>
-          <div className="bar">
-            <span 
-            key={current}
-            className={isPlaying ? 'fill': 'fill paused'}
-            style={{animationDuration:`${DELAY}ms`}}
-            />
-          </div>
-          <div className="buttons">
-            <button type='button' 
-            onClick={()=>setIsPlaying(!isPlaying)}
-            aria-label={isPlaying ? t('common.pause'):t('common.play')}
-            >{isPlaying? '❚❚' : '▶' }</button>
-            <button type='button' onClick={goPrev} aria-level={t('common.prev')}> ‹ </button>
-            <button type='button' onClick={goNext} aria-level={t('common.next')}> › </button>
-          </div>
-          <div className="scroll">SCROLL ↓</div>
-        </div>
-      </div>
-    </section>
+      </section>
   )
 }
 

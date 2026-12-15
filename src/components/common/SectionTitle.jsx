@@ -1,15 +1,5 @@
 import React from 'react'
 
-const SectionTitle = ({eyebrow, title, linkText}) => {
-  return (
-    <div className='section-title'>
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h2>{title}</h2>
-        {linkText && <a href='#' className='btn'>{linkText}</a>}
-      </div>
-    </div>
-  )
+export default function SectionTitle({ eyebrow, title, link, href }) {
+  return <div className="section-heading"><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2></div>{link && <a className="text-link" href={href}>{link} →</a>}</div>
 }
-
-export default SectionTitle

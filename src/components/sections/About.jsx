@@ -1,75 +1,31 @@
 import React, { useEffect, useState } from 'react'
-import './About.css'
 import { useTranslation } from 'react-i18next'
-import SectionTitle from '../../components/common/SectionTitle'
+import SectionTitle from '../common/SectionTitle'
 import useInView from '../../hooks/useInView'
-const GAP = 400
 
-const CountUp = ({ end, start, delay }) => {
+function CountUp({ end, start, delay, suffix = '' }) {
   const [count, setCount] = useState(0)
-
-
   useEffect(() => {
     if (!start) return
-
-    const steps = 50
-    const duration = 1500
     let step = 0
-    let timer;
-
+    let timer
     const wait = setTimeout(() => {
       timer = setInterval(() => {
-        step++
-        setCount(Math.round((end / steps) * step))
-        if (step == steps) clearInterval(timer)
-      }, duration / steps)
+        step += 1
+        setCount(Math.round(end * step / 50))
+        if (step === 50) clearInterval(timer)
+      }, 30)
     }, delay)
-
-    return () => {
-      clearTimeout(wait)
-      clearInterval(timer)
-    }
-
+    return () => { clearTimeout(wait); clearInterval(timer) }
   }, [start, end, delay])
-
-  return <strong>{count.toLocaleString()}</strong>
+  return <strong>{count}{suffix}</strong>
 }
 
-const About = () => {
+function About() {
   const { t } = useTranslation()
-
-  const desc = t('about.desc', { returnObjects: true })
-  const stats = t('about.stats', { returnObjects: true })
-
-  const [statsRef, inView]=useInView(0.5)
+  const [statsRef, inView] = useInView(0.5)
   return (
-    <section className='section about' id='about'>
-      <div className="inner">
-        <div className="top">
-          <div>
-            <SectionTitle
-              eyebrow="ABOUT US"
-              title={t('about.title')}
-              linkText={t('about.button')}
-            />
-          </div>
-          <div className="desc">
-            {desc.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
-        </div>
-        <ul className={inView? 'stats in-view':'stats'} ref={statsRef} >
-          {stats.map((item, index) => (
-            <li key={item.label} className='reveal' style={{'--delay':`${index*GAP}ms`}}>
-              <CountUp end={item.num} start={inView} delay={index * GAP} />
-              <span>{item.unit}</span>
-              <span>{item.label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <section id="about" className="about section"><div className="container"><div className="about-top"><div><SectionTitle eyebrow="ABOUT US" title={<>{t('bo.title1')}<br />{t('bo.title2')}</>} /><a className="pill" href="#stories">{t('bo.button')} →</a></div><div className="about-copy"><p>{t('bo.desc1')}<br />{t('bo.desc2')}</p><p>{t('bo.desc3')}<br />{t('bo.desc4')}</p></div></div><div className={inView ? 'stats in-view' : 'stats'} ref={statsRef}>{[[100, '', 'years', 'history'], [450, '+', 'storesUnit', 'stores'], [70, '+', 'countriesUnit', 'markets'], [1925, '', 'years', 'founded']].map(([n, suffix, unit, label], index) => <div className="stat" key={label} style={{ '--delay': `${index * 400}ms` }}><p><CountUp end={n} suffix={suffix} start={inView} delay={index * 400} /> {t(`bo.${unit}`)}</p><span>{t(`bo.${label}`)}</span></div>)}</div></div></section>
   )
 }
 

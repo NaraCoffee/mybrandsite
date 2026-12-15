@@ -39,7 +39,7 @@ body {
   width: 100%;
 }
 
-/* 2) 공통 */
+
 .inner {
   width: 100%;
   max-width: var(--inner);

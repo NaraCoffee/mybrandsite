@@ -1,31 +1,25 @@
-
-import './App.css'
+import React from 'react'
 import Header from './components/layout/Header'
-import Footer from './components/layout/Footer'
 import Hero from './components/sections/Hero'
 import About from './components/sections/About'
-import Business from './components/sections/Business'
+import Values from './components/sections/Values'
 import Sustainability from './components/sections/Sustainability'
 import Projects from './components/sections/Projects'
 import Recruit from './components/sections/Recruit'
-import News from './components/sections/News'
 
 function App() {
-
   return (
-    <>
-      <Header/>
-      <main>
-        <Hero/>
-        <About/>
-        <Business/>
-        <Sustainability/>
-        <Projects/>
-        <Recruit/>
-        <News/>
+    <div className="bo-page">
+      <Header />
+      <main id="top">
+        <Hero />
+        <About />
+        <Values />
+        <Sustainability />
+        <Projects />
+        <Recruit />
       </main>
-      <Footer/>
-    </>
+    </div>
   )
 }
 
