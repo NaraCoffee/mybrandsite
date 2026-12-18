@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import SectionTitle from '../common/SectionTitle'
+import useInView from '../../hooks/useInView'
 
 const slides = [
   { image: 'ad2ebe9827-reloved-grade-campaign_-_092025.webp' },
@@ -24,6 +25,7 @@ export default function Sustainability() {
   const titles = t('bo.sustainItems', { returnObjects: true })
   const [current, setCurrent] = useState(1)
   const [isPlaying, setIsPlaying] = useState(true)
+  const [sliderRef, inView] = useInView(0.4, false)
   const goNext = () => setCurrent((prev) => (prev + 1) % track.length)
   const goPrev = () => setCurrent((prev) => (prev - 1 + track.length) % track.length)
 
@@ -34,17 +36,17 @@ export default function Sustainability() {
   }
 
   useEffect(() => {
-    if (!isPlaying) return
+    if (!isPlaying || !inView) return
     const timer = setInterval(() => setCurrent((prev) => (prev + 1) % track.length), DELAY)
     return () => clearInterval(timer)
-  }, [isPlaying, current])
+  }, [isPlaying, inView, current])
 
   return (
     <section className="section sustainability" id="sustainability">
       <div className="container">
         <SectionTitle eyebrow="SUSTAINABILITY" title={t('bo.sustainTitle')} />
       </div>
-      <div className="sustain-slider" aria-label={t('bo.sustainTitle')}>
+      <div ref={sliderRef} className="sustain-slider" aria-label={t('bo.sustainTitle')}>
         <ul className="sustain-slides">
           {track.map((slide, index) => {
             const offset = getOffset(index, current)

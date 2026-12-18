@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 
-const useInView = (threshold = 0.3) => {
+const useInView = (threshold = 0.3, once = true) => {
     const ref = useRef(null)
 
     const [inView, setInView] = useState(false)
@@ -12,10 +12,8 @@ const useInView = (threshold = 0.3) => {
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting) {
-                    setInView(true)
-                    observer.disconnect()
-                }
+                setInView(entry.isIntersecting)
+                if (entry.isIntersecting && once) observer.disconnect()
             },
             { threshold },
         )
@@ -23,7 +21,7 @@ const useInView = (threshold = 0.3) => {
 
         return () => observer.disconnect()
 
-    }, [threshold])
+    }, [threshold, once])
 
 
     return [ref, inView]
