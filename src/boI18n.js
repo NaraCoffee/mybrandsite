@@ -1,5 +1,19 @@
 import i18n from './i18n'
 
+i18n.addResourceBundle('ko', 'translation', { bo: { heroSlides: [
+  { title: ['100년의 사운드,', '시대를 초월한 디자인'] },
+  { title: ['음악의 순간을 깨우는', '깊고 풍부한 사운드'] },
+  { title: ['당신의 공간에 스며드는', '아름다운 사운드'] },
+] } }, true, true)
+i18n.addResourceBundle('en', 'translation', { bo: { heroSlides: [
+  { title: ['A century of sound,', 'design beyond time'] },
+  { title: ['Bring music to life', 'with rich, immersive sound'] },
+  { title: ['Beautiful sound,', 'made for your space'] },
+] } }, true, true)
+
+i18n.addResourceBundle('ko', 'translation', { bo: { journalTitle: '저널 & 아카이브', journalItems: ['사운드 저널', '아틀리에 필름', '디자인 매거진', '100주년 아카이브', '음악이 흐르는 순간', '아틀리에의 손길', '시대를 잇는 디자인'], footerAddress: '서울특별시 강남구 압구정로 432 · 뱅앤올룹슨 코리아 · SINCE 1925 Struer, Denmark', privacy: '개인정보처리방침', terms: '이용약관' } }, true, true)
+i18n.addResourceBundle('en', 'translation', { bo: { journalTitle: 'Journal & Archive', journalItems: ['Sound journal', 'Atelier films', 'Design magazine', 'Centenary archive', 'Moments in music', 'Hands of the atelier', 'Design through time'], footerAddress: '432 Apgujeong-ro, Gangnam-gu, Seoul · Bang & Olufsen Korea · SINCE 1925 Struer, Denmark', privacy: 'Privacy policy', terms: 'Terms of use' } }, true, true)
+
 i18n.addResourceBundle('ko', 'translation', { bo: {
   ctaTitle: '당신만을 위한 비스포크 사운드',
   ctaDesc: '당신의 공간에 어울리는 사운드를 만나보세요.',
@@ -30,12 +44,12 @@ i18n.addResourceBundle('en', 'translation', { bo: {
 
 i18n.addResourceBundle('ko', 'translation', { bo: {
   sustainTitle: '세대를 넘어 이어지는 제품, 순환을 향한 뱅앤올룹슨의 탐구',
-  sustainItems: ['리러브드', '베오플레이 이어폰', '베오사운드 A1'],
+  sustainItems: ['리러브드', '베오플레이 이어폰', '베오사운드 A1', '베오시스템 3000c', '베오사운드 레벨', '아틀리에 크래프트'],
   sustainGoTo: '{{num}}번 슬라이드로 이동',
 } }, true, true)
 i18n.addResourceBundle('en', 'translation', { bo: {
   sustainTitle: 'Products that last for generations, our journey towards circularity',
-  sustainItems: ['Reloved', 'Beoplay earphones', 'Beosound A1'],
+  sustainItems: ['Reloved', 'Beoplay earphones', 'Beosound A1', 'Beosystem 3000c', 'Beosound Level', 'Atelier craftsmanship'],
   sustainGoTo: 'Go to slide {{num}}',
 } }, true, true)
 

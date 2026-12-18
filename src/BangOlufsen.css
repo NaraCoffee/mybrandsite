@@ -5,7 +5,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -58,7 +58,7 @@ html.lang-fade .bo-page main {
   z-index: 10;
   top: 0;
   width: 100%;
-  background: #000c;
+  background: transparent;
   color: white;
 }
 
@@ -712,17 +712,39 @@ html.lang-fade .bo-page main {
 }
 
 .story-detail {
-  padding: 0;
-  border: 0;
-  background: none;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  padding: 14px 24px;
+  border: 1px solid currentColor;
+  border-radius: 56px;
+  background: transparent;
   color: inherit;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 700;
+  transition: color .4s, border-color .4s;
 }
 
-.story-detail:disabled {
-  cursor: default;
+.story-detail::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 250%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #111;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .5s ease;
 }
+
+.story-detail:hover, .story-detail:focus-visible { color: #fff; border-color: #111; }
+.story-detail:hover::before, .story-detail:focus-visible::before { transform: translate(-50%, -50%) scale(1); }
 
 @media (max-width: 600px) {
   .story-row {
@@ -1237,3 +1259,46 @@ html.lang-fade .bo-page main {
     padding-bottom: 2px;
   }
 }
+
+/* 저널과 아카이브 */
+.journal { padding: 100px 0; background: #fff; }
+.journal .section-heading { margin-bottom: 40px; }
+.journal-viewport { position: relative; overflow: hidden; }
+.journal-cards { display: flex; gap: 18px; padding: 0; margin: 0; list-style: none; }
+.journal-cards li { position: relative; flex: 0 0 calc((100% - 54px) / 4); aspect-ratio: 350 / 465; overflow: hidden; transition: transform .5s; }
+.journal-cards img { width: 100%; height: 100%; object-fit: cover; }
+.journal-cards h3 { position: absolute; top: 50px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 90%; padding: 12px 16px; border-radius: 4px; background: #1116; color: #fff; font-size: 18px; text-align: center; }
+.journal-arrows { position: absolute; inset: 50% 12px auto; display: flex; justify-content: space-between; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.journal-viewport:hover .journal-arrows, .journal-viewport:focus-within .journal-arrows { opacity: 1; }
+.journal-arrows button { width: 48px; height: 48px; border: 1px solid #111; border-radius: 50%; background: #fff; font-size: 18px; pointer-events: auto; }
+.journal-arrows button:hover { background: #111; color: #fff; }
+
+/* 푸터 */
+.bo-footer { min-height: 440px; padding: 60px 0 50px; background: #151515; color: #fff; }
+.bo-footer-top, .bo-footer-bottom { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.bo-footer-top { align-items: center; padding-bottom: 110px; border-bottom: 1px solid #333; }
+.bo-global { position: relative; width: 240px; }
+.bo-global button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 46px; padding: 0 18px; border: 1px solid #555; border-radius: 4px; background: transparent; color: #ddd; font-size: 13px; text-align: left; }
+.bo-global button span { transition: transform .3s; }
+.bo-global.open button span { transform: rotate(180deg); }
+.bo-global ul { position: absolute; bottom: 52px; left: 0; width: 100%; margin: 0; padding: 8px 0; border: 1px solid #555; border-radius: 4px; background: #222; list-style: none; }
+.bo-global li a { display: block; padding: 8px 18px; color: #ccc; font-size: 13px; }
+.bo-global li a:hover { background: #333; color: #fff; }
+.bo-footer-bottom { margin-top: 34px; color: #aaa; font-size: 13px; line-height: 1.8; }
+.bo-footer-bottom address { font-style: normal; }
+.bo-footer-policy { display: flex; gap: 28px; color: #ddd; white-space: nowrap; }
+.bo-footer-policy a:first-child { font-weight: 700; }
+.bo-footer-copy { margin-top: 40px; color: #777; font-size: 12px; }
+.bo-top { position: fixed; right: 40px; bottom: 40px; z-index: 9; padding: 12px; border: 1px solid #777; background: #222; color: #fff; font-size: 13px; opacity: 0; visibility: hidden; transition: opacity .2s; }
+.bo-top.show { opacity: 1; visibility: visible; }
+@media (max-width: 900px) { .journal-cards li { flex-basis: calc((100% - 36px) / 3); } }
+@media (max-width: 600px) {
+  .journal { padding: 70px 0; }
+  .journal-cards li { flex-basis: calc((100% - 18px) / 2); }
+  .journal-cards h3 { top: 20px; padding: 8px; font-size: 14px; }
+  .bo-footer { padding: 50px 0; }
+  .bo-footer-top { gap: 20px; padding-bottom: 45px; flex-wrap: wrap; }
+  .bo-footer-bottom { flex-direction: column; }
+  .bo-top { right: 20px; bottom: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .journal-cards li { transition: none; } }

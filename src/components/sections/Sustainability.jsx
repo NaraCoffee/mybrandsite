@@ -6,6 +6,9 @@ const slides = [
   { image: 'ad2ebe9827-reloved-grade-campaign_-_092025.webp' },
   { image: 'b450871441-gifting_2026_-_beo_grace_-_lifestyle_-_02-4x3.webp' },
   { image: '99625aeea7-private_sale_beosoundA1_lifestyle_41126_01_16x9_01.webp' },
+  { image: 'b975ab5a16-Beautyshot-Beosystem-3000c-0681-w3840x2160px__1___1_.jpg' },
+  { image: '27d528500c-Lifestyle-Beosound-Level-Evergreen-0016-s3840x2160px.jpg' },
+  { image: '5fe6bf86e4-Campaign-Atelier-Craftsmanship-BS2-2025-Digital-Clean-0007-2000x2000px.jpg' },
 ]
 const track = [...slides, ...slides]
 const DELAY = 4000

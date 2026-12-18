@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import SectionTitle from '../common/SectionTitle'
+import Button from '../common/Button'
 
 const stories = [
   { image: '27d528500c-Lifestyle-Beosound-Level-Evergreen-0016-s3840x2160px.jpg' },
@@ -24,7 +25,7 @@ export default function Projects() {
             <div className="story-copy">
               <h3>{items[index].title}</h3>
               <p>{items[index].desc}</p>
-              <button className="story-detail" type="button" disabled>{t('bo.storiesDetail')} →</button>
+              <Button href="#news" className="story-detail">{t('bo.storiesDetail')} →</Button>
             </div>
           </div>
         ))}

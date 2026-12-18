@@ -1,9 +1,42 @@
-import React from 'react'
+import { useTranslation } from 'react-i18next'
+import SectionTitle from '../common/SectionTitle'
+import useLoopSlider from '../../hooks/useLoopSlider'
 
-const News = () => {
+const cards = [
+  '27d528500c-Lifestyle-Beosound-Level-Evergreen-0016-s3840x2160px.jpg',
+  'b975ab5a16-Beautyshot-Beosystem-3000c-0681-w3840x2160px__1___1_.jpg',
+  '9b7aad228b-EST_1925_Q2_Timelessness_Recreated_Classics_Hero__2_.jpg',
+  'e504610fd1-est_1925_Craft_Wood_TextImageOverlay_Compact_Desktop.jpg',
+  '14e6da835a-Lifestyle-Beosystem-3000c-Storyheader-s3840x2160px-0046__1_.jpg',
+  '5fe6bf86e4-Campaign-Atelier-Craftsmanship-BS2-2025-Digital-Clean-0007-2000x2000px.jpg',
+  'f282634601-soundelevated_beosystem9000_lifestyle_202510_06_1x1.webp',
+]
+const track = [...cards, ...cards]
+
+export default function News() {
+  const { t } = useTranslation()
+  const { goNext, goPrev, getOffset } = useLoopSlider(track.length)
+  const labels = t('bo.journalItems', { returnObjects: true })
   return (
-    <div>News</div>
+    <section className="section journal" id="news">
+      <div className="container">
+        <SectionTitle eyebrow="JOURNAL & ARCHIVE" title={t('bo.journalTitle')} link={t('bo.storiesMore')} href="#stories" />
+        <div className="journal-viewport">
+          <ul className="journal-cards">
+            {track.map((image, index) => {
+              const offset = getOffset(index)
+              return <li key={index} style={{ transform: `translateX(calc(${offset - index} * (100% + 18px)))`, transition: offset < -2 || offset > 5 ? 'none' : undefined }} aria-hidden={offset < 0 || offset > 3}>
+                <img src={`/bang-olufsen/${image}`} alt="" />
+                <h3>{labels[index % cards.length]}</h3>
+              </li>
+            })}
+          </ul>
+          <div className="journal-arrows">
+            <button type="button" onClick={goPrev} aria-label={t('bo.prev')}>←</button>
+            <button type="button" onClick={goNext} aria-label={t('bo.next')}>→</button>
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
-
-export default News
