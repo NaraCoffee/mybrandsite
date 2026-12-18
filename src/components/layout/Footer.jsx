@@ -22,7 +22,7 @@ export default function Footer() {
         <div className="bo-footer-top">
           <Logo />
           <div className={isOpen ? 'bo-global open' : 'bo-global'}>
-            <button type="button" onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen}>GLOBAL SITE <span className="arrow" aria-hidden="true" /></button>
+            <button type="button" onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen}>GLOBAL SITE <span className="bo-global-arrow" aria-hidden="true" /></button>
             {isOpen && <ul><li><a href="https://www.bang-olufsen.com/">Bang &amp; Olufsen</a></li></ul>}
           </div>
         </div>
