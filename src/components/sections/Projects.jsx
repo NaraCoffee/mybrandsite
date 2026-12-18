@@ -12,6 +12,7 @@ const stories = [
 function StoryRow({ story, item, reverse, buttonText }) {
   const [ref, inView] = useInView(0.3)
   const rowClass = ['story-row', reverse && 'reverse', inView && 'in-view'].filter(Boolean).join(' ')
+  const descList = Array.isArray(item.desc) ? item.desc : [item.desc]
   return (
     <div ref={ref} className={rowClass}>
       <div className="story-image story-reveal fade" style={{ '--delay': '0.9s' }}>
@@ -20,7 +21,7 @@ function StoryRow({ story, item, reverse, buttonText }) {
       </div>
       <div className="story-copy">
         <h3 className="story-reveal">{item.title}</h3>
-        <p className="story-reveal" style={{ '--delay': '0.3s' }}>{item.desc}</p>
+        <div className="story-desc">{descList.map((line, index) => <p key={index} className="story-reveal" style={{ '--delay': `${0.3 + index * 0.1}s` }}>{line}</p>)}</div>
         <div className="story-reveal" style={{ '--delay': '0.6s' }}><Button href="#news" className="story-detail">{buttonText} →</Button></div>
       </div>
     </div>
