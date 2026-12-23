@@ -14,11 +14,11 @@ const cards = [
 const track = [...cards, ...cards]
 
 export default function News() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { goNext, goPrev, getOffset } = useLoopSlider(track.length)
   const labels = t('bo.journalItems', { returnObjects: true })
   return (
-    <section className="section journal" id="news">
+    <section className={i18n.language === 'en' ? 'section journal english' : 'section journal'} id="news">
       <div className="container">
         <SectionTitle eyebrow="JOURNAL & ARCHIVE" title={t('bo.journalTitle')} link={t('bo.storiesMore')} href="#stories" />
         <div className="journal-viewport">

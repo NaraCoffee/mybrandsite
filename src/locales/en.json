@@ -165,5 +165,126 @@
         "privacy": "Privacy Policy",
         "terms": "Terms of Use",
         "copy": "© 2026 HANGYEOL. All rights reserved. (Fictional company for class)"
+    },
+    "bo": {
+        "heroSlides": [
+            {
+                "title": [
+                    "A century of sound,",
+                    "design beyond time"
+                ]
+            },
+            {
+                "title": [
+                    "Bring music to life with",
+                    "rich, immersive sound"
+                ]
+            },
+            {
+                "title": [
+                    "Beautiful sound,",
+                    "made for your space"
+                ]
+            }
+        ],
+        "journalTitle": "Journal & Archive",
+        "journalItems": [
+            "Sound journal",
+            "Atelier films",
+            "Design magazine",
+            "Centenary archive",
+            "Moments in music",
+            "Hands of the atelier",
+            "Design through time"
+        ],
+        "footerAddress": "432 Apgujeong-ro, Gangnam-gu, Seoul · Bang & Olufsen Korea · SINCE 1925 Struer, Denmark",
+        "privacy": "Privacy policy",
+        "terms": "Terms of use",
+        "ctaTitle": "Bespoke sound, made for you",
+        "ctaDesc": "Discover sound made for your space.",
+        "ctaProducts": "Explore products",
+        "ctaStories": "Explore stories",
+        "storiesTitle": "Brand stories",
+        "storiesMore": "More stories",
+        "storiesDetail": "Learn more",
+        "storiesItems": [
+            {
+                "imageTitle": "Sound that fills your space",
+                "title": "Sound that fills your space",
+                "desc": "Experience the moments when music becomes part of everyday life with Bang & Olufsen sound.",
+                "alt": "A living room with Bang & Olufsen audio"
+            },
+            {
+                "imageTitle": "100 years of archives",
+                "title": "Craftsmanship through time",
+                "desc": "Discover design that lasts for generations and the care behind its creation.",
+                "alt": "Hands working carefully with wood"
+            }
+        ],
+        "sustainMobileTitle": "Products that last for generations, a quest for a sustainable future",
+        "sustainTitle": "Products that last for generations, our journey towards circularity",
+        "sustainItems": [
+            "Reloved",
+            "Beoplay earphones",
+            "Beosound A1",
+            "Beosystem 3000c",
+            "Beosound Level",
+            "Atelier craftsmanship"
+        ],
+        "sustainGoTo": "Go to slide {{num}}",
+        "collectionLink": "View collection",
+        "valueItems": [
+            {
+                "name": "Sound",
+                "desc": "Feel the emotion of music through rich, detailed sound."
+            },
+            {
+                "name": "Aluminium craft",
+                "desc": "Precision craftsmanship in our Struer atelier creates objects that transcend time."
+            },
+            {
+                "name": "Design",
+                "desc": "Design made to be loved for generations."
+            },
+            {
+                "name": "Home audio",
+                "desc": "Fill everyday spaces with beautiful sound."
+            },
+            {
+                "name": "Reloved",
+                "desc": "Giving beloved products a new life."
+            }
+        ],
+        "about": "About",
+        "values": "Core Values",
+        "heritage": "Heritage",
+        "collection": "Collection",
+        "stories": "Stories",
+        "contact": "Contact",
+        "hero1": "A century of sound,",
+        "hero2": "design beyond time",
+        "title1": "Since 1925,",
+        "title2": "a standard in sound innovation",
+        "button": "Brand story",
+        "desc1": "Founded in Struer, Denmark in 1925, Bang & Olufsen",
+        "desc2": "brings together acoustic engineering, craftsmanship and design.",
+        "desc3": "Our principles remain unchanged through the years.",
+        "desc4": "We make sound an art that transcends time.",
+        "years": "years",
+        "storesUnit": "",
+        "countriesUnit": "countries",
+        "history": "Years of heritage",
+        "stores": "Official stores worldwide",
+        "markets": "Global markets",
+        "founded": "Founded in Denmark",
+        "pause": "Pause slideshow",
+        "play": "Play slideshow",
+        "prev": "Previous slide",
+        "next": "Next slide",
+        "menu": "Menu",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "findStore": "Find a store",
+        "support": "Customer support"
     }
 }

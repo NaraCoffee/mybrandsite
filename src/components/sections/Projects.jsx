@@ -15,14 +15,21 @@ function StoryRow({ story, item, reverse, buttonText }) {
   const descList = Array.isArray(item.desc) ? item.desc : [item.desc]
   return (
     <div ref={ref} className={rowClass}>
-      <div className="story-image story-reveal fade" style={{ '--delay': '0.9s' }}>
+      {reverse && <span id="heritage" className="story-anchor" aria-hidden="true" />}
+      <div className="story-image story-reveal grow" style={{ '--delay': '0.3s' }}>
         <img src={`/bang-olufsen/${story.image}`} alt={item.alt} />
         <strong>{item.imageTitle}</strong>
       </div>
       <div className="story-copy">
-        <h3 className="story-reveal">{item.title}</h3>
-        <div className="story-desc">{descList.map((line, index) => <p key={index} className="story-reveal" style={{ '--delay': `${0.3 + index * 0.1}s` }}>{line}</p>)}</div>
-        <div className="story-reveal" style={{ '--delay': '0.6s' }}><Button href="#news" className="story-detail">{buttonText} →</Button></div>
+        <h3 className="story-reveal" style={{ '--delay': '1.6s' }}>{item.title}</h3>
+        <div className="story-desc">{descList.map((line, index) => <p key={index} className="story-reveal" style={{ '--delay': `${1.8 + index * 0.1}s` }}>{line}</p>)}</div>
+        <div className="story-reveal" style={{ '--delay': '2s' }}>
+          {reverse ? (
+            <Button href="#values" className="story-detail">{buttonText} →</Button>
+          ) : (
+            <Button href="#sustainability" className="story-detail">{buttonText} →</Button>
+          )}
+        </div>
       </div>
     </div>
   )
@@ -35,9 +42,10 @@ export default function Projects() {
   return (
     <section className="section stories" id="stories">
       <div className="container">
-        <SectionTitle eyebrow="BRAND STORIES" title={t('bo.storiesTitle')} link={t('bo.storiesMore')} href="#stories" />
-        {stories.map((story, index) => (
-          <StoryRow key={story.image} story={story} item={items[index]} reverse={index % 2 === 1} buttonText={t('bo.storiesDetail')} />
+        <SectionTitle eyebrow="BRAND STORIES" title={t('bo.storiesTitle')} link={t('bo.storiesMore')} href="#news" />
+        {items.map((item, index) => (
+          <StoryRow key={stories[index].image} story={stories[index]} item={item}
+            reverse={index % 2 === 1} buttonText={t('bo.storiesDetail')} />
         ))}
       </div>
     </section>
