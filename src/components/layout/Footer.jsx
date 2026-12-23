@@ -7,13 +7,16 @@ export default function Footer() {
   const [isOpen, setIsOpen] = useState(false)
   const { t } = useTranslation()
   useEffect(() => {
+    const header = document.querySelector('header')
+    const headerH = header ? header.offsetHeight : 0
+
     const onScroll = () => {
       const hero = document.querySelector('.hero')
-      const header = document.querySelector('header')
-      setShowTop(window.scrollY > (hero?.offsetHeight ?? 0) - (header?.offsetHeight ?? 0))
+      const heroBottom = hero ? hero.offsetHeight - headerH : 0
+      setShowTop(window.scrollY > heroBottom)
     }
     onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   return (
@@ -28,7 +31,7 @@ export default function Footer() {
         </div>
         <div className="bo-footer-bottom">
           <address>{t('bo.footerAddress')}<br />T. 02-518-1380 · E. info@bang-olufsen.co.kr</address>
-          <div className="bo-footer-policy"><a href="#">{t('bo.privacy')}</a><a href="#">{t('bo.terms')}</a></div>
+          <div className="bo-footer-policy"><a href="https://www.bang-olufsen.com/ko/kr/legal/privacy-policy">{t('bo.privacy')}</a><a href="https://www.bang-olufsen.com/ko/kr/legal/terms-of-use">{t('bo.terms')}</a></div>
         </div>
         <p className="bo-footer-copy">© 2026 BANG &amp; OLUFSEN. All rights reserved.</p>
       </div>

@@ -13,7 +13,6 @@ import Footer from './components/layout/Footer'
 
 function App() {
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const lenis = new Lenis({ duration: 1.2, autoRaf: true, anchors: { offset: -70 } })
     return () => lenis.destroy()
   }, [])
