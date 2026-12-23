@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import SectionTitle from '../common/SectionTitle'
     
 const cards = [
-  { image: '14e6da835a-Lifestyle-Beosystem-3000c-Storyheader-s3840x2160px-0046__1_.jpg', label: 'Acoustic' },
+  { image: '14e6da835a-Lifestyle-Beosystem-3000c-Storyheader-s3840x2160px-0046__1_.jpg', label: 'Sound' },
   { image: '5fe6bf86e4-Campaign-Atelier-Craftsmanship-BS2-2025-Digital-Clean-0007-2000x2000px.jpg', label: 'Craftsmanship' },
   { image: 'f282634601-soundelevated_beosystem9000_lifestyle_202510_06_1x1.webp', label: 'Design' },
   { image: 'a27d8e494e-Lifestyle_BeolinkSurround_16x9.jpg', label: 'Home Audio' },
@@ -21,12 +21,14 @@ export default function Values() {
         <ul className="value-list">
           {cards.map((card, index) => (
             <li key={card.label} className={active === index ? 'value-card active' : 'value-card'}
-              style={{ backgroundImage: `linear-gradient(0deg, #0009, transparent 60%), url("/bang-olufsen/${card.image}")` }}
+              style={{ backgroundImage: `url("/bang-olufsen/${card.image}")` }}
               onMouseEnter={() => setActive(index)}>
               <span className="value-number">{String(index + 1).padStart(2, '0')}</span>
               <span className="value-text"><small>{card.label}</small><strong>{texts[index].name}</strong>
                 <span className="value-desc">{texts[index].desc}</span>
               </span>
+              <button type="button" className="value-button" aria-label={texts[index].name}
+                aria-expanded={active === index} onClick={() => setActive(index)} />
             </li>
           ))}
         </ul>
