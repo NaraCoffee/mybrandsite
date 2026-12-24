@@ -864,12 +864,6 @@ html.lang-fade .bo-page main {
   transform: translateY(-50%);
   display: flex;
   justify-content: space-between;
-  opacity: 0;
-  transition: opacity .3s;
-}
-
-.journal-viewport:hover .journal-arrows {
-  opacity: 1;
 }
 
 .journal-arrows button {
@@ -1474,7 +1468,6 @@ html.lang-fade .bo-page main {
     justify-content: flex-end;
     gap: 12px;
     margin-top: 24px;
-    opacity: 1;
   }
 
   .journal-arrows button {
@@ -2030,10 +2023,6 @@ html.lang-fade .bo-page main {
 
   .journal.english h2 {
     font-size: clamp(17px, 5.55vw, 28px);
-  }
-
-  .journal-arrows {
-    display: none;
   }
 
   .journal-progress {
