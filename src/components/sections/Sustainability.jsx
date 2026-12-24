@@ -22,6 +22,17 @@ export default function Sustainability() {
   const [isPlaying, setIsPlaying] = useState(true)
   const [sliderRef, inView] = useInView(0.4, false)
 
+  const [startX, setStartX] = useState(null)
+
+  const onPointerDown = (e) => setStartX(e.clientX)
+  const onPointerUp = (e) => {
+    if (startX === null) return
+    const diff = e.clientX - startX
+    setStartX(null)
+    if (diff < -50) goNext()
+    if (diff > 50) goPrev()
+  }
+
   useEffect(() => {
     setCurrent(1)
   }, [setCurrent])
@@ -33,10 +44,10 @@ export default function Sustainability() {
   }
 
   useEffect(() => {
-    if (!isPlaying || !inView) return
+    if (!isPlaying || !inView || startX !== null) return
     const timer = setInterval(goPrev, DELAY)
     return () => clearInterval(timer)
-  }, [isPlaying, inView, current, goPrev])
+  }, [isPlaying, inView, current, goPrev, startX])
 
   return (
     <section className="section sustainability" id="sustainability">
@@ -47,14 +58,18 @@ export default function Sustainability() {
         </>} />
       </div>
       <div ref={sliderRef} className="sustain-slider" aria-label={t('bo.sustainTitle')}>
-        <ul className="sustain-slides">
+        <ul className="sustain-slides"
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => setStartX(null)}
+          onPointerLeave={() => setStartX(null)}>
           {track.map((slide, index) => {
             const offset = getOffset(index)
             return (
               <li key={index} className={offset === 0 ? 'sustain-slide active' : 'sustain-slide'}
                 style={{ '--offset': offset, transition: Math.abs(offset) > 2 ? 'none' : undefined }}
                 aria-hidden={offset !== 0}>
-                <img src={`/bang-olufsen/${slide.image}`} alt={titles[index % slides.length]} />
+                <img draggable={false} src={`/bang-olufsen/${slide.image}`} alt={titles[index % slides.length]} />
               </li>
             )
           })}

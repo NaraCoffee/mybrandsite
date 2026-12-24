@@ -815,15 +815,18 @@ html.lang-fade .bo-page main {
   }
 }
 
-.journal-viewport {
+.sustain-slides, .journal-viewport {
   touch-action: pan-y;
   cursor: grab;
   user-select: none;
+}
+
+.journal-viewport {
   position: relative;
   overflow: hidden;
 }
 
-.journal-viewport:active {
+.sustain-slides:active, .journal-viewport:active {
   cursor: grabbing;
 }
 
@@ -2110,11 +2113,7 @@ html.lang-fade .bo-page main {
   }
 
   .journal-arrows {
-    position: absolute;
-    inset: 50% 20px auto 0;
-    transform: translateY(-50%);
-    justify-content: space-between;
-    margin: 0;
+    display: none;
   }
 
   .journal-cards li {
