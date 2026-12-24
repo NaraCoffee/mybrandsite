@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import SectionTitle from '../common/SectionTitle'
 import useLoopSlider from '../../hooks/useLoopSlider'
@@ -15,13 +16,23 @@ const track = [...cards, ...cards]
 
 export default function News() {
   const { t, i18n } = useTranslation()
-  const { goNext, goPrev, getOffset } = useLoopSlider(track.length)
+  const { goNext, goPrev, getOffset, current } = useLoopSlider(track.length)
+  const progress = ((current % cards.length) + 1) / cards.length * 100
+  const startX = useRef(0)
+
+  const onPointerDown = (e) => { startX.current = e.clientX }
+  const onPointerUp = (e) => {
+    const diff = e.clientX - startX.current
+    if (diff < -50) goNext()
+    if (diff > 50) goPrev()
+  }
+
   const labels = t('bo.journalItems', { returnObjects: true })
   return (
     <section className={i18n.language === 'en' ? 'section journal english' : 'section journal'} id="news">
       <div className="container">
         <SectionTitle eyebrow="JOURNAL & ARCHIVE" title={t('bo.journalTitle')} link={t('bo.storiesMore')} href="#stories" />
-        <div className="journal-viewport">
+        <div className="journal-viewport" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
           <ul className="journal-cards">
             {track.map((image, index) => {
               const offset = getOffset(index)
@@ -35,6 +46,9 @@ export default function News() {
             <button type="button" onClick={goPrev} aria-label={t('bo.prev')}>←</button>
             <button type="button" onClick={goNext} aria-label={t('bo.next')}>→</button>
           </div>
+        </div>
+        <div className="journal-progress">
+          <span style={{ width: `${progress}%` }} />
         </div>
       </div>
     </section>

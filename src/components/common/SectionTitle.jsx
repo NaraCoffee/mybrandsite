@@ -5,7 +5,7 @@ export default function SectionTitle({ eyebrow, title, link, href }) {
     <div className="section-heading">
       <div>
         <p className="eyebrow">
-          <img className="section-logo" src="/bang-olufsen/section-logo.svg" alt="" />
+          <span className="section-marker" aria-hidden="true" />
           {eyebrow}
         </p>
         <h2>{title}</h2>
