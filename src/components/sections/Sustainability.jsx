@@ -20,7 +20,7 @@ export default function Sustainability() {
   const titles = t('bo.sustainItems', { returnObjects: true })
   const { current, setCurrent, goNext, goPrev, getOffset } = useLoopSlider(track.length)
   const [isPlaying, setIsPlaying] = useState(true)
-  const [sliderRef, inView] = useInView(0.4)
+  const [sliderRef, inView] = useInView(0.4, false)
 
   useEffect(() => {
     setCurrent(1)
