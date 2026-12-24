@@ -22,10 +22,10 @@ function CountUp({ end, start, delay, suffix = '' }) {
 }
 
 function About() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [statsRef, inView] = useInView(0.5)
   return (
-    <section id="about" className="about section"><div className="container"><div className="about-top"><div><SectionTitle eyebrow="ABOUT US" title={<>{t('bo.title1')} <br />{t('bo.title2')}</>} /><a className="pill" href="#stories">{t('bo.button')} →</a></div><div className="about-copy"><p>{t('bo.desc1')}<br />{t('bo.desc2')}</p><p>{t('bo.desc3')}<br />{t('bo.desc4')}</p></div></div><div className={inView ? 'stats in-view' : 'stats'} ref={statsRef}>{[[100, '', 'years', 'history'], [450, '+', 'storesUnit', 'stores'], [70, '+', 'countriesUnit', 'markets'], [1925, '', 'years', 'founded']].map(([n, suffix, unit, label], index) => <div className="stat" key={label} style={{ '--delay': `${index * 400}ms` }}><p><CountUp end={n} suffix={suffix} start={inView} delay={index * 400} /> {t(`bo.${unit}`)}</p><span>{t(`bo.${label}`)}</span></div>)}</div></div></section>
+    <section id="about" className="about section"><div className="container"><div className="about-top"><div><SectionTitle eyebrow="ABOUT US" title={<>{t('bo.title1')} <br />{t('bo.title2')}</>} /><a className="pill" href="#stories">{t('bo.button')} →</a></div><div className="about-copy"><p>{t('bo.desc1')}<br />{t('bo.desc2')}</p><p>{t('bo.desc3')}<br />{t('bo.desc4')}</p></div></div><div className={inView ? 'stats in-view' : 'stats'} ref={statsRef}>{[[100, '', 'years', 'history'], [450, '+', 'storesUnit', 'stores'], [70, '+', 'countriesUnit', 'markets'], [1925, '', i18n.language === 'en' ? null : 'years', 'founded']].map(([n, suffix, unit, label], index) => <div className="stat" key={label} style={{ '--delay': `${index * 400}ms` }}><p><CountUp end={n} suffix={suffix} start={inView} delay={index * 400} /> {unit && t(`bo.${unit}`)}</p><span>{t(`bo.${label}`)}</span></div>)}</div></div></section>
   )
 }
 
