@@ -36,9 +36,19 @@ export default function News() {
           <ul className="journal-cards">
             {track.map((image, index) => {
               const offset = getOffset(index)
-              return <li key={index} style={{ backgroundImage: `url("/bang-olufsen/${image}")`, transform: `translateX(calc(${offset - index} * (100% + 18px)))`, transition: offset < -2 || offset > 5 ? 'none' : undefined }} aria-hidden={offset < 0 || offset > 3}>
-                <h3>{labels[index % cards.length]}</h3>
-              </li>
+              return (
+                <li key={index}
+                  className={offset >= 0 && offset < 4 ? 'visible' : ''}
+                  style={{
+                    backgroundImage: `url("/bang-olufsen/${image}")`,
+                    '--offset': offset,
+                    '--shift': offset - index,
+                    transition: offset < -2 || offset > 5 ? 'none' : undefined,
+                  }}
+                  aria-hidden={offset < 0 || offset > 3}>
+                  <h3>{labels[index % cards.length]}</h3>
+                </li>
+              )
             })}
           </ul>
           <div className="journal-arrows">
