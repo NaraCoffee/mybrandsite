@@ -706,7 +706,7 @@ html.lang-fade .bo-page main {
   margin: 0;
   word-break: keep-all;
   line-height: 1.55;
-  font-size: 25px;
+  font-size: 20px;
 }
 
 .story-copy a {
@@ -1087,7 +1087,7 @@ html.lang-fade .bo-page main {
   }
 
   .story-copy p {
-    font-size: clamp(19px, 1.72vw, 25px);
+    font-size: clamp(17px, 1.4vw, 20px);
   }
 
   .value-list {
